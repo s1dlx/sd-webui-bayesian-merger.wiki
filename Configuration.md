@@ -1,5 +1,3 @@
-# Configuration
-
 We use [hydra](https://hydra.cc) library to handle config files, see their [docs](https://hydra.cc/docs/intro/) for a comprehensive description of how it works. Here we explain the bare minimum setup to get you going with the extension.
 
 Your `extensions/sd-webui-bayesian-merger/` folder is organised as follows
@@ -145,3 +143,97 @@ draw_unet_weights: False
 draw_unet_base_alpha: False
 ```
 These can be used to skip optimisation and draw only the UNET visualisation.
+
+## `cargo.yaml`
+
+This file defines the __default__ image generation options. Again, the file begins with a `defaults` (naming is quite confusing I know) section
+
+```yaml
+defaults:
+  - cargo:
+    - payload
+```
+Here you can tell the extension which payloads you want to generate images with. In this example we have only one, but we can make as many as we want. For example
+
+```yaml
+defaults:
+  - cargo:
+    - dog
+    - cat
+    - horse
+```
+In this case we'll ask webui to generate image(s) for each of `dog`, `cat` and `horse` payloads (more in [`payload.yaml`](#payload.yaml) section).
+
+---
+
+The following are all the webui options. The values you set here will be used by all the payloads. One thing to remember is these values will be also overridden by payload specific ones, e.g., there's no point in having a global `prompt` but you may use `neg_prompt` below to avoid retyping it several times. 
+
+```yaml
+prompt: ""
+neg_prompt: ""
+
+n_iter: 1
+batch_size: 1
+steps: 20
+cfg_scale: 7
+width: 512
+height: 512
+sampler_name: Euler
+sampler_index: Euler
+
+seed: -1
+subseed: -1
+subseed_strength: 0
+seed_resize_from_h: -1
+seed_resize_from_w: -1
+
+enable_hr: false
+denoising_strength: 0
+firstphase_width: 0
+firstphase_height: 0
+hr_scale: 2
+hr_upscaler: ""
+hr_second_pass_steps: 0
+hr_resize_x: 0
+hr_resize_y: 0
+
+styles: []
+
+restore_faces: false
+tiling: false
+
+eta: 0
+s_churn: 0
+s_tmax: 0
+s_tmin: 0
+s_noise: 1
+```
+
+## `payload.yaml`
+
+As mentioned before you can have as many payloads in `conf/payloads/cargo/` folder. These are structured as follows
+
+```yaml
+payloadname:
+  parameter1: value
+  parameter2: value
+  ...
+
+```
+where the `parameter`s can be any from `cargo.yaml` file. One thing you need to do is to change `payloadname` to something different. For example, for our `dog` payload, we'll have a `conf/payloads/cargo/dog.yaml` file reading:
+
+```yaml
+dog:
+  prompt: "a drawing of a dog"
+  neg_prompt: "3d"
+  steps: 30
+  cfg: 6
+  width: 512
+  height: 768
+  sampler_name: "Euler a"
+```
+Note how only few parameters are explicitly set, all the others will take default values from `cargo.yaml` file.
+
+### Let's talk about `batch_size`
+
+You may have noticed that `batch_size` is defined twice in our configs: in `config.yaml` and in `cargo.yaml` (or if you want in each payload `.yaml` file). This is not a mistake, but a quirk of how the extension works.
