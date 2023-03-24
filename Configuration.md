@@ -62,6 +62,16 @@ These will be the same for all the users, no need to change anything.
 ---
 
 ```yaml
+run_name: ${optimiser}_${scorer_method}
+hydra:
+  run:
+    dir: logs/${now:%Y-%m-%d_%H-%M-%S}_${run_name}
+```
+`run_name` can be anything you want, even empty. By default this is set so that the optimiser name and the scorer method are concatenated. This is used to create a sub-folder to contain all your results in `logs` directory. Change it as you like.
+
+---
+
+```yaml
 url: http://127.0.0.1:7860
 ```
 this is the url to connect to webui API, the one above is the default one when launching webui with `--api` flag. In case you use `--nowebui`, change that to `http://127.0.0.1:7861`.
