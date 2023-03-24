@@ -1,3 +1,0 @@
-[Installation](#Installation)
-
-[Configuration](#Configuration)
