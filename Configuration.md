@@ -67,7 +67,7 @@ hydra:
   run:
     dir: logs/${now:%Y-%m-%d_%H-%M-%S}_${run_name}
 ```
-`run_name` can be anything you want, even empty. By default this is set so that the optimiser name and the scorer method are concatenated. This is used to create a sub-folder to contain all your results in `logs` directory. Change it as you like.
+`run_name` can be anything you want, even empty. By default this is set so that the optimiser name and the scorer method are concatenated. This is used to create a sub-folder to contain all your results in `logs` directory. Change it as you like (see [here](https://hydra.cc/docs/configure_hydra/workdir/) for an explanation of `${...}` templating).
 
 ---
 
