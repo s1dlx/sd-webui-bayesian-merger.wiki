@@ -123,7 +123,7 @@ bounds_transformer: False # works only with bayes optiser, experimental feature
 init_points: 1
 n_iters: 1
 ```
-Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and nunmber of optimisation/exploitation points (`n_iters`).
+Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and number of optimisation/exploitation points (`n_iters`). Read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
 
 ---
 
