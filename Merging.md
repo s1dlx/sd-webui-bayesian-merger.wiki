@@ -1,5 +1,17 @@
-Here are the `merge_mode`s supported:
+Merging modes
 
 ### weighted_sum
 
-`merge = (1 - alpha) * model_a + alpha * model_b`
+$$M = (1 - \alpha)\times A + \alpha B$$
+
+### add_difference
+
+$$M = A + \alpha (B - C)$$
+
+### sum_twice
+
+$$M = (1-\beta)\left[(1 - \alpha) \times A + \alpha B \right]+\beta C$$                                                        
+
+### triple_sum                                                               
+
+$$M = (1 - \alpha - \beta) \times A + \alpha B + \beta C$$    
