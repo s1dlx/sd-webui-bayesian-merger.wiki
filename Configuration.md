@@ -102,9 +102,11 @@ This is where you want the aesthetic scorer models to be downloaded and stored.
 ```yaml
 model_a: path/to/model_a
 model_b: path/to/model_b
+model_c: path/to/model_c
+merge_mode: weigthed_sum
 skip_position_ids: 0
 ```
-Where to find the two models to merge and what `clip_skip` value to use.
+Where to find the two models to merge and what `clip_skip` value to use. Read more about `merge_mode`s in [Merging](../Merging) page.
 
 ---
 
