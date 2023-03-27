@@ -119,6 +119,7 @@ How many images to generate per prompt.
 
 ```yaml
 optimiser: bayes # tpe
+bounds_transformer: False # works only with bayes optiser, experimental feature
 init_points: 1
 n_iters: 1
 ```
