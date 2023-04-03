@@ -8,6 +8,14 @@ $$M = (1 - \alpha)\times A + \alpha B$$
 
 $$M = A + \alpha (B - C)$$
 
+### weighted_add_difference
+
+$$M = (1 - \alpha)\times A + \alpha (B - C)$$
+
+### weighted_double_difference
+
+$$M = (1-\alpha)\times A + \alpha \left[ (1-\beta) \times (B-C) + \beta (D-E) \right]$$
+
 ### sum_twice
 
 $$M = (1-\beta)\left[(1 - \alpha) \times A + \alpha B \right]+\beta C$$                                                        
