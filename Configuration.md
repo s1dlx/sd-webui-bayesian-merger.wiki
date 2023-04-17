@@ -20,17 +20,20 @@ In this page we focus on `conf/` folder and its content:
 ```
 ├── conf
 │   ├── config.tmpl.yaml
+│   ├── optimisation_guide
+│   │   └── guide.tmpl.yaml
 │   └── payloads
 │       ├── cargo
 │       │   └── payload.tmpl.yaml
 │       └── cargo.tmpl.yaml
 ```
 
-As you can see there are three `.tmpl.yaml` files in a nested folder structure. You need to copy and rename the three of them in the following way: 
+As you can see there are four `.tmpl.yaml` files in a nested folder structure. You need to copy and rename the three of them in the following way: 
 
 - `config.tmpl.yaml` -> `config.yaml`
 - `cargo.tmpl.yaml` -> `cargo.yaml`
 - `payload.tmpl.yaml` -> `payload.yaml`
+- `guide.tmpl.yaml` -> `guide.yaml`
 
 resulting in
 
@@ -38,6 +41,9 @@ resulting in
 ├── conf
 │   ├── config.tmpl.yaml
 │   ├── config.yaml
+│   ├── optimisation_guide
+│   │   ├── guide.tmpl.yaml
+│   │   └── guide.yaml
 │   └── payloads
 │       ├── cargo
 │       │   ├── payload.tmpl.yaml
@@ -56,6 +62,7 @@ The file begins with a `defaults` section
 defaults:
   - _self_
   - payloads: cargo
+  - optimisation_guide: guide
 ```
 These will be the same for all the users, no need to change anything.
 
@@ -106,7 +113,7 @@ model_c: path/to/model_c
 merge_mode: weigthed_sum
 skip_position_ids: 0
 ```
-Where to find the two models to merge and what `clip_skip` value to use. Read more about `merge_mode`s in [Merging](merging) page.
+Where to find the two models to merge and whether to reset clip encoder tensor (`0` do nothing, `1` copy `model_a` one, `2` reset). Read more about `merge_mode`s in [Merging](merging) page.
 
 ---
 
@@ -119,11 +126,33 @@ How many images to generate per prompt.
 
 ```yaml
 optimiser: bayes # tpe
-bounds_transformer: False # works only with bayes optiser, experimental feature
 init_points: 1
 n_iters: 1
 ```
-Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and number of optimisation/exploitation points (`n_iters`). Read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
+Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and number of optimisation/exploitation points (`n_iters`).
+ 
+---
+
+```yaml
+bounds_transformer: False # works only with bayes optiser, experimental feature
+guided_optimisation: False
+```
+`bounds_transformer` is a feature of `bayes` optimiser. This will _transform_ the optimisation boundaries during the run. That is, it will _reduce_ the search space and (hopefully) speed up convergence. You can read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
+
+`guided_optimisation` is available for both `bayes` and `tpe` optimisers. This is a manual override for defining the optimisation search space. When `guided_optimisation = True`, you also need to fill in the `conf/optimisation_guide/guide.yaml` config. This reads
+
+```yaml
+frozen_params:
+  block_0_alpha: 0.9           # constant value
+  base_beta: 0.1
+
+custom_ranges:
+  block_1_beta: [0.1, 0.5]     # set range
+  block_23_alpha: [0.5, 0.4]
+```
+Here we have two lists of paramereters:
+- `frozen_params` are the parameters you do not want to optimise for. This is useful when you already have an idea of the optimal merge specs or you want to force the merged model to have some (not necessarily optimal) block mix. These parameters are listed as `base_<alpha/beta>` and `block_<block_index>_<alpha/beta>`.
+- `custom_ranges` is a list of boundaries which can be used to limit the search space. You can think of it as the manual version of `bounds_transformer`.
 
 ---
 
