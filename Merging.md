@@ -8,11 +8,11 @@ $$M = (1 - \alpha)\times A + \alpha B$$
 
 $$M = A + \alpha (B - C)$$
 
-### weighted_add_difference
+### weighted_add_difference (experimental)
 
 $$M = (1 - \alpha)\times A + \alpha (B - C)$$
 
-### weighted_double_difference
+### weighted_double_difference (experimental)
 
 $$M = (1-\alpha)\times A + \alpha \left[ (1-\beta) \times (B-C) + \beta (D-E) \right]$$
 
