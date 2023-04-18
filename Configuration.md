@@ -143,7 +143,7 @@ guided_optimisation: False
 ```
 `bounds_transformer` is a feature of `bayes` optimiser. This will _transform_ the optimisation boundaries during the run. That is, it will _reduce_ the search space and (hopefully) speed up convergence. You can read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
 
-`guided_optimisation` is available for both `bayes` and `tpe` optimisers. This is a manual override for defining the optimisation search space. When `guided_optimisation = True`, you also need to fill in the `conf/optimisation_guide/guide.yaml` config. Read more about this in [Guided Optimisation](guided_optimisation) page.
+`guided_optimisation` is available for both `bayes` and `tpe` optimisers. This is a manual override for defining the optimisation search space. When `guided_optimisation = True`, you also need to fill in the `conf/optimisation_guide/guide.yaml` config. Read more about this in [Guided Optimisation](Guided-Optimisation) page.
 
 ### `save_imgs`
 
