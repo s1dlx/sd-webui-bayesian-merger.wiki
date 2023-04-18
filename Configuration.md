@@ -1,3 +1,5 @@
+## Folders structure
+
 We use [hydra](https://hydra.cc) library to handle config files, see their [docs](https://hydra.cc/docs/intro/) for a comprehensive description of how it works. Here we explain the bare minimum setup to get you going with the extension.
 
 Your `extensions/sd-webui-bayesian-merger/` folder is organised as follows
@@ -56,6 +58,8 @@ Let's have a look at each of them
 
 ## `config.yaml`
 
+### `defaults`
+
 The file begins with a `defaults` section
 
 ```yaml
@@ -66,7 +70,7 @@ defaults:
 ```
 These will be the same for all the users, no need to change anything.
 
----
+### `run_name`
 
 ```yaml
 run_name: ${optimiser}_${scorer_method}
@@ -76,21 +80,21 @@ hydra:
 ```
 `run_name` can be anything you want, even empty. By default this is set so that the optimiser name and the scorer method are concatenated. This is used to create a sub-folder to contain all your results in `logs` directory. Change it as you like (see [here](https://hydra.cc/docs/configure_hydra/workdir/) for an explanation of `${...}` templating).
 
----
+### `url`
 
 ```yaml
 url: http://127.0.0.1:7860
 ```
 this is the url to connect to webui API, the one above is the default one when launching webui with `--api` flag. In case you use `--nowebui`, change that to `http://127.0.0.1:7861`.
 
----
+### `device`
 
 ```yaml
 device: cpu
 ```
 This is where the script will operate the merge and scoring, we suggest to leave it to `cpu` so that VMEM is free to be used for generations. In any case, you can set it to `gpu` and use your GPU VMEM for merging and scoring too.
 
----
+### `*_dir`
 
 ```yaml
 wildcards_dir: path/to/wildcards/folder
@@ -104,7 +108,7 @@ scorer_model_dir: path/where/to/save/scorer/models
 ```
 This is where you want the aesthetic scorer models to be downloaded and stored.
 
----
+### `model_*`
 
 ```yaml
 model_a: path/to/model_a
@@ -115,14 +119,14 @@ skip_position_ids: 0
 ```
 Where to find the two models to merge and whether to reset clip encoder tensor (`0` do nothing, `1` copy `model_a` one, `2` reset). Read more about `merge_mode`s in [Merging](merging) page.
 
----
+### `batch_size`
 
 ```yaml
 batch_size: 1
 ```
 How many images to generate per prompt.
 
----
+### `optimiser`
 
 ```yaml
 optimiser: bayes # tpe
@@ -131,7 +135,7 @@ n_iters: 1
 ```
 Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and number of optimisation/exploitation points (`n_iters`).
  
----
+### `guided_optimisation`
 
 ```yaml
 bounds_transformer: False # works only with bayes optiser, experimental feature
@@ -139,29 +143,16 @@ guided_optimisation: False
 ```
 `bounds_transformer` is a feature of `bayes` optimiser. This will _transform_ the optimisation boundaries during the run. That is, it will _reduce_ the search space and (hopefully) speed up convergence. You can read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
 
-`guided_optimisation` is available for both `bayes` and `tpe` optimisers. This is a manual override for defining the optimisation search space. When `guided_optimisation = True`, you also need to fill in the `conf/optimisation_guide/guide.yaml` config. This reads
+`guided_optimisation` is available for both `bayes` and `tpe` optimisers. This is a manual override for defining the optimisation search space. When `guided_optimisation = True`, you also need to fill in the `conf/optimisation_guide/guide.yaml` config. Read more about this in [Guided Optimisation](guided_optimisation) page.
 
-```yaml
-frozen_params:
-  block_0_alpha: 0.9           # constant value
-  base_beta: 0.1
-
-custom_ranges:
-  block_1_beta: [0.1, 0.5]     # set range
-  block_23_alpha: [0.5, 0.4]
-```
-Here we have two lists of paramereters:
-- `frozen_params` are the parameters you do not want to optimise for. This is useful when you already have an idea of the optimal merge specs or you want to force the merged model to have some (not necessarily optimal) block mix. These parameters are listed as `base_<alpha/beta>` and `block_<block_index>_<alpha/beta>`.
-- `custom_ranges` is a list of boundaries which can be used to limit the search space. You can think of it as the manual version of `bounds_transformer`.
-
----
+### `save_imgs`
 
 ```yaml
 save_imgs: False
 ```
 Whether to save generated images or not
 
----
+### `scorer_*`
 
 ```yaml
 scorer_method: cafe_style # laion, aes, cafe_aesthetic, cafe_style, cafe_waifu
@@ -169,7 +160,7 @@ scorer_model_name: sac+logos+ava1-l14-linearMSE.pth # ava+logos-l14-linearMSE.pt
 ```
 Pick a scoring method and (in case of `chad`) a scoring model. In case of a method different from `chad`, only one model is available and it will automatically picked for you, no need to specify a `scorer_model_name` (I mean, you can but it will be ignored).
 
----
+### `save_best`
 
 ```yaml
 save_best: False
@@ -178,7 +169,7 @@ best_precision: 16 # 32
 ```
 Whether to save the best merged model (at the end of the optimisaiton run) or not. In case that is set to `True`, you can also pick the model format and precision to be saved in
 
----
+### `draw_*`
 
 ```yaml
 draw_unet_weights: False
