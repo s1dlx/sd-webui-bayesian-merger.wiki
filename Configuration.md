@@ -203,7 +203,7 @@ The following are all the webui options. The values you set here will be used by
 
 ```yaml
 prompt: ""
-neg_prompt: ""
+negative_prompt: ""
 
 n_iter: 1
 batch_size: 1
@@ -258,7 +258,7 @@ where the `parameter`s can be any from `cargo.yaml` file. One thing you need to 
 ```yaml
 dog:
   prompt: "a drawing of a dog"
-  neg_prompt: "3d"
+  negative_prompt: "3d"
   steps: 30
   cfg: 6
   width: 512
