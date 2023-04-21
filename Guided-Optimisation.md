@@ -27,3 +27,28 @@ groups:
 ```
 
 During the optimisation, the chosen optimiser will take these constraints into account when searching for the optimal parameter values.
+
+## FAQ
+
+- how do I set a value to the group?
+the group takes the value of the first block in the group
+
+say you define
+
+```yaml
+frozen_params:
+  block_0_alpha: 0.9   
+
+groups:
+ - [block_0_alpha, block_1_alpha]
+```
+this way both `block_0_alpha` and `block_1_alpha` will have `0.9`. However, if you do
+
+```yaml
+frozen_params:
+  block_1_alpha: 0.9   
+
+groups:
+ - [block_0_alpha, block_1_alpha]
+```
+`block_1_alpha` will not be frozen but overwritten by `block_0_alpha` which now is taken in the usual range `[0.0, 1.0]`.
