@@ -1,7 +1,11 @@
 Provided you already read the [configuration](../Configuration) page and prepared all the files, you simply need to
 
-- Start webui in `--api` [mode](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API)
-- Run `python3 bayesian_merger.py`
+1. open a terminal window and go to webui repository folder
+2. launch webui in `--api` [mode](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API)
+3. open a second terminal window and go again to webui repository
+4. activate webui venv
+5. go to extensions/sd-webui-bayesian-merger folder
+6. run `python3 bayesian_merger.py`
 
 Now just wait and come back later to check results.
 
