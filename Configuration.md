@@ -155,10 +155,12 @@ Whether to save generated images or not
 ### `scorer_*`
 
 ```yaml
-scorer_method: cafe_style # laion, aes, cafe_aesthetic, cafe_style, cafe_waifu
+scorer_method: cafe_style # laion, aes, cafe_aesthetic, cafe_style, cafe_waifu, manual
 scorer_model_name: sac+logos+ava1-l14-linearMSE.pth # ava+logos-l14-linearMSE.pth, ava+logos-l14-reluMSE.pth
 ```
-Pick a scoring method and (in case of `chad`) a scoring model. In case of a method different from `chad`, only one model is available and it will automatically picked for you, no need to specify a `scorer_model_name` (I mean, you can but it will be ignored).
+Pick a scoring method and (in case of `chad`) a scoring model. In case of a method different from `chad`, only one model is available and it will automatically picked for you, no need to specify a `scorer_model_name` (I mean, you can but it will be ignored). 
+
+We also have a `manual` method. This will prompt you to score images one-by-one. It may be tedious, but at least you are sure that the scores reflect your taste. Have a go with it!
 
 ### `save_best`
 
