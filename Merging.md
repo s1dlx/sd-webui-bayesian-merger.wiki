@@ -8,6 +8,10 @@ $$M = (1 - \alpha)\times A + \alpha B$$
 
 $$M = A + \alpha (B - C)$$
 
+### weighted_subtraction
+
+$$ (A - \alpha \times \beta \times B) / (1 - \alpha \times \beta) $$
+
 ### weighted_add_difference (experimental)
 
 $$M = (1 - \alpha)\times A + \alpha (B - C)$$
