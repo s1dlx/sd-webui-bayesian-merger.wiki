@@ -232,6 +232,8 @@ The following are all the webui options. The values you set here will be used by
 prompt: ""
 negative_prompt: ""
 
+score_weight: 1.0
+
 n_iter: 1
 batch_size: 1
 steps: 20
@@ -284,6 +286,7 @@ where the `parameter`s can be any from `cargo.yaml` file. One thing you need to 
 
 ```yaml
 dog:
+  score_weight: 1.0
   prompt: "a drawing of a dog"
   negative_prompt: "3d"
   steps: 30
@@ -292,7 +295,7 @@ dog:
   height: 768
   sampler_name: "Euler a"
 ```
-Note how only few parameters are explicitly set, all the others will take default values from `cargo.yaml` file.
+Note how only few parameters are explicitly set, all the others will take default values from `cargo.yaml` file. Of particular interest is `score_weight: 1.0` in this file. This is a parameter we can use to (wait for it...) *weight* the score for all the images generated with this prompt. This can help in definying a hierarchy of concepts you want the merge to be optimised for.
 
 ### Let's talk about `batch_size`
 
