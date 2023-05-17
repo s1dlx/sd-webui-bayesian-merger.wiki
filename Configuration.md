@@ -91,8 +91,9 @@ this is the url to connect to webui API, the one above is the default one when l
 
 ```yaml
 device: cpu
+scorer_device: cpu
 ```
-This is where the script will operate the merge and scoring, we suggest to leave it to `cpu` so that VMEM is free to be used for generations. In any case, you can set it to `gpu` and use your GPU VMEM for merging and scoring too.
+This is where the script will run, we suggest to leave it to `cpu` so that VMEM is free to be used for generations. In any case, you can set it to `gpu` (or `cuda`) and use your GPU VMEM. `device` refers to merging, `scorer_device` to scoring.
 
 ### `*_dir`
 
