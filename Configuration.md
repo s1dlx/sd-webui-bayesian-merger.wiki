@@ -134,11 +134,38 @@ init_points: 1
 n_iters: 1
 ```
 Here you can select an optimiser, the number of warmup/exploration points (`init_points`) and number of optimisation/exploitation points (`n_iters`).
+
+### `sampling`
+
+```yaml
+latin_hypercube_sampling: False  # bayes optimiser only
+```
+By default (when `latin_hypercube_sampling: False`) we randomly sample a uniform distribution for each mergin parameter. The idea is that on the (very) long run we'll cover the entire search space in a *uniform* way. However, when we sample more than one parameter at the same time, it's difficult to sample all the combinations by random chance. For example, say we have two parameters `p1` and `p2`, and we sample 10 points `(p1, p2)` with a random uniform distribution over `[0, 1]`
  
+![10random](https://github.com/s1dlx/sd-webui-bayesian-merger/assets/125022075/e3657975-fb66-4f31-9273-eb3d1b4cbf12)
+
+The search space is inside the dashed lines and the we can see how the distribution of points is not even across the two dimensions. 
+Let's now sample 100 points
+
+![100random](https://github.com/s1dlx/sd-webui-bayesian-merger/assets/125022075/1c9f5cd6-e65f-41d4-828b-3de1e6b6078b)
+
+The distributions are better but not *flat* yet. We should go up to 1000 samples to get that kind of distribution
+
+![1krandom](https://github.com/s1dlx/sd-webui-bayesian-merger/assets/125022075/31e652e5-6d5d-4cf1-95e3-df968a32d2f7)
+
+This is where the [latin hypercube sampling](https://en.wikipedia.org/wiki/Latin_hypercube_sampling) (LHS) algorithm helps. LHS ensures an uniform coverage of the search space even for a small sample size. Let's compare LHS vs random sampling at sample size 10
+
+![10b](https://github.com/s1dlx/sd-webui-bayesian-merger/assets/125022075/c44441cb-1daa-4fd9-b944-de9f9995b24f)
+
+Already LHS distributions look more uniform than random sampling. Even better when increasing the sample size to 100
+
+![100b](https://github.com/s1dlx/sd-webui-bayesian-merger/assets/125022075/9f75ee7d-36ea-4908-a230-2983a8cfe020)
+
+
 ### `guided_optimisation`
 
 ```yaml
-bounds_transformer: False # works only with bayes optiser, experimental feature
+bounds_transformer: False # works only with bayes optiser
 guided_optimisation: False
 ```
 `bounds_transformer` is a feature of `bayes` optimiser. This will _transform_ the optimisation boundaries during the run. That is, it will _reduce_ the search space and (hopefully) speed up convergence. You can read more about `bounds_transformer` [here](https://github.com/fmfn/BayesianOptimization#22-sequential-domain-reduction).
