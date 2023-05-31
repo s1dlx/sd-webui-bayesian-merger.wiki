@@ -116,9 +116,8 @@ model_a: path/to/model_a
 model_b: path/to/model_b
 model_c: path/to/model_c
 merge_mode: weigthed_sum
-skip_position_ids: 0
 ```
-Where to find the two models to merge and whether to reset clip encoder tensor (`0` do nothing, `1` copy `model_a` one, `2` reset). Read more about `merge_mode`s in [Merging](merging) page.
+Where to find the two/three models to merge and how to do it. For merging we use an external library, [sd-meh](https://pypi.org/project/sd-meh/). Read more about `merge_mode`s in their [Wiki](https://github.com/s1dlx/meh/wiki).
 
 ### `batch_size`
 
