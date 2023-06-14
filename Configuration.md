@@ -91,9 +91,10 @@ this is the url to connect to webui API, the one above is the default one when l
 
 ```yaml
 device: cpu
-scorer_device: cpu
+work_device: cpu
+threads: 1
 ```
-This is where the script will run, we suggest to leave it to `cpu` so that VMEM is free to be used for generations. In any case, you can set it to `gpu` (or `cuda`) and use your GPU VMEM. `device` refers to merging, `scorer_device` to scoring.
+This is where the script will run, we suggest to leave it to `cpu` so that VMEM is free to be used for generations. In any case, you can set it to `gpu` (or `cuda`) and use your GPU VMEM. `work_device` is the one that will be used for merging only operations, `device` is the generic one. In case you do merging on `cpu`, you can speed up calculations by multithreading the process, i.e., increase the number of `threads`. When using gpu, leave `threads: 1`.
 
 ### `*_dir`
 
@@ -116,8 +117,18 @@ model_a: path/to/model_a
 model_b: path/to/model_b
 model_c: path/to/model_c
 merge_mode: weigthed_sum
+weights_clip: False
+rebasin: False
+rebasin_iterations: 1
 ```
-Where to find the two/three models to merge and how to do it. For merging we use an external library, [sd-meh](https://pypi.org/project/sd-meh/). Read more about `merge_mode`s in their [Wiki](https://github.com/s1dlx/meh/wiki).
+Where to find the two/three models to merge and how to do it. For merging we use an external library, [sd-meh](https://pypi.org/project/sd-meh/). Read more about `merge_mode`s, `rebasin` and `weights_clip` in sd-meh [Wiki](https://github.com/s1dlx/meh/wiki).
+
+### `prune`
+
+```yaml
+prune: False
+```
+When merging on gpu you may want to save VRAM by enabling pruning. This strips off all the model parts which are not important for merging. At the end of the merge the model is rebuilt so that you can generate images as nothing happened.
 
 ### `batch_size`
 
