@@ -5,7 +5,7 @@
 
 ## Prepare payloads and configuration
 
-Read through the [configuration](../Configuration) guide. 
+Read through the [configuration](./Configuration) guide. 
 In short, a `payload` is where you type in all the generation parameters (just like you click away in the webui); you have to
 
 - copy the `payload.tmpl.yaml` file and name it `mypayloadname.yaml`
