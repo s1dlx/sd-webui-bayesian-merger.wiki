@@ -1,4 +1,4 @@
-Provided you already read the [configuration](../Configuration) page and prepared all the files, you simply need to
+Provided you already read the [configuration](./Configuration) page and prepared all the files, you simply need to
 
 1. open a terminal window and go to webui repository folder
 2. launch webui in `--api` [mode](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API)
